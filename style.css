@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #fff;
+  padding: 40px;
+}
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header person1 person2"
+    "see-members-link person3 person4 person5";
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto; /* içeriğe göre yükseklik */
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 1400px;
+  width: 100%;
+  background: #fff;
+}
+
+/* ---------------- HEADER ---------------- */
+.header {
+  grid-area: header;
+  background-color: #F3F4F6;
+  padding: 32px;
+}
+
+.header-small {
+  font-size: 16px;
+  font-weight: 400;
+  color: #263FA9;
+  margin-bottom: 16px;
+}
+
+.header-title {
+  font-size: 40px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 16px;
+}
+
+.header-paragraph {
+  font-size: 20px;
+  font-weight: 400;
+  color: #394150;
+}
+
+/* ---------------- PERSON CARDS ---------------- */
+.person1,
+.person2,
+.person3,
+.person4,
+.person5 {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* yazıyı alta yasla */
+}
+
+.person1 { grid-area: person1; background: #C1B6F8; }
+.person2 { grid-area: person2; background: #EDACD2; }
+.person3 { grid-area: person3; background: #9DC4F8; }
+.person4 { grid-area: person4; background: #F8D8B0; }
+.person5 { grid-area: person5; background: #86E7D4; }
+
+.person-img {
+  width: 100%;
+  height: auto;         /* orijinal oranını koru */
+  display: block;
+}
+
+.person-infos {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  color: #fff;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); /* altta koyu degrade */
+  width: 100%;
+}
+
+.person-infos h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.person-infos p {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ---------------- SEE MEMBERS LINK ---------------- */
+.see-members-link {
+  grid-area: see-members-link;
+  background-color: #F3F4F6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 32px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #394150;
+  gap: 8px;
+}
+
+
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container {
+        display: grid;
+        grid-template-areas:
+          "header header header"
+          "person1 person2 person3"
+          "see-members-link person4 person5";
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto; /* içeriğe göre yükseklik */
+        border-radius: 16px;
+        overflow: hidden;
+        max-width: 1400px;
+        width: 100%;
+        background: #fff;
+      }
+}
+
+@media (max-width: 640px) {
+    .container {
+      grid-template-areas:
+        "header"
+        "person1"
+        "person2"
+        "person3"
+        "person4"
+        "person5"
+        "see-members-link";
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 100%;
+      width: 100%;
+      background: #fff;
+    }
+  }
+  
